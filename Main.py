@@ -59,10 +59,11 @@ def find_files_by_extension_oswalk(directory, extension):
 # 使用示例
 if __name__ == "__main__":
 
-    client = OpenAI(api_key=API_KEY, base_url="https://api.deepseek.com")
 
     for Lang in TARGET_LANG:
         matched_files = find_files_by_extension_oswalk(os.path.join(FROM_DIR, Lang), ".po")
+
+        client = OpenAI(api_key=API_KEY, base_url="https://api.deepseek.com")
 
         for po_file in matched_files:
             print(f"翻译目标文件：{po_file}")
