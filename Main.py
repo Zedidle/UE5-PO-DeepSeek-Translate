@@ -7,7 +7,7 @@ from openai import OpenAI
 
 # ========= CONFIG ==========
 
-# api key
+# api key  改为你的
 API_KEY="sk-9ce52faa9c0f464388fab26936f55667"
 # po文件原目录，也会在该目录输出名字 Trans 前缀
 PREFIX = "Trans-"
