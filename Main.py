@@ -77,7 +77,7 @@ if __name__ == "__main__":
             print(f"\n总共提取了 {len(msgids)} 个msgid")
 
 
-            msgid_string = ','.join(msgids)
+            msgid_string = '|||'.join(msgids)
 
             print(msgid_string)
 
@@ -90,7 +90,7 @@ if __name__ == "__main__":
             - Constrains: 保留原文格式、富文本、网页链接、代码和表格格式，仅输出译文，不破坏原来格式 。
             - OutputFormat: 一串以,分割的译文序列。
             - Workflow:
-            1. 接受一串字符串序列
+            1. 接受一串通过|||分割的字符串序列
             2. 按照目标语言逐个翻译。
             3. 输出目标译文的字符串数列。
             - Initialization: 在第一次对话中，直接输出译文，不附加额外说明。
@@ -108,7 +108,7 @@ if __name__ == "__main__":
 
             msgstr_string = response.choices[0].message.content
             print("从DeepSeek接受译文：" + response.choices[0].message.content)
-            msgstr_array = msgstr_string.split(',')
+            msgstr_array = msgstr_string.split('|||')
 
             for index in range(len(po)):
                 entry = po[index]
