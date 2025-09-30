@@ -3,22 +3,15 @@ import sys
 import polib
 from pathlib import Path
 from openai import OpenAI
+from dotenv import load_dotenv
 
+load_dotenv()  # 默认会从当前工作目录（即脚本所在目录）查找.env文件
 
-# ========= CONFIG ==========
-
-# api key  改为你的
-API_KEY="sk-9ce52faa9c0f464388fab26936f55667"
-# po文件原目录，也会在该目录输出名字 Trans 前缀
-PREFIX = "Trans-"
-FROM_DIR="F:\_UEProject\PixelBlitz\Content\Localization\Game"
-# 目标语言
-TARGET_LANG={"en"}
-# 是否替换原文件，true则不生成 Trans- 并替换
-REPLACE = False
-
-# ===========================
-
+API_KEY = os.getenv("API_KEY")
+PREFIX =  os.getenv("PREFIX")
+FROM_DIR = os.getenv("FROM_DIR")
+TARGET_LANG = os.getenv("TARGET_LANG")
+REPLACE = os.getenv("REPLACE")
 
 
 def extract_msgids_with_polib(po_file_path):
